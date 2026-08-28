@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Product — [Product Name] | Blue Horizon Enterprises</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="/">Blue Horizon Enterprises</a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="products.html">Products</a>
+        <a href="industries.html">Industries</a>
+        <a href="custom-packaging.html">Custom Packaging</a>
+        <a href="quality.html">Quality &amp; Sustainability</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="actions">
+        <a class="btn btn-primary" href="contact.html">Get a Quote</a>
+        <button class="mobile-menu" aria-expanded="false" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="product-detail">
+      <div class="gallery">
+        <!-- Inline SVG placeholder for product image -->
+        <svg width="100%" height="360" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Product placeholder">
+          <rect width="100%" height="100%" rx="12" fill="#f6fbff" stroke="#e6eefb" />
+          <text x="40" y="200" fill="#0b4aa3" font-family="Manrope, Inter, sans-serif" font-size="28">Product image</text>
+        </svg>
+      </div>
+      <div class="product-meta">
+        <h1 id="product-name">[Product Name]</h1>
+        <p id="product-desc">[Short description emphasizing product usage, integrity and customization]</p>
+
+        <dl class="specs">
+          <div><dt>Material</dt><dd id="spec-material">Customizable / Contact us for specifications.</dd></div>
+          <div><dt>Capacity</dt><dd id="spec-capacity">Customizable / Contact us for specifications.</dd></div>
+          <div><dt>Shape</dt><dd id="spec-shape">Customizable / Contact us for specifications.</dd></div>
+          <div><dt>Cap / Closure</dt><dd id="spec-cap">Customizable / Contact us for specifications.</dd></div>
+          <div><dt>Usage</dt><dd id="spec-usage">[Usage]</dd></div>
+          <div><dt>Customization</dt><dd id="spec-custom">Available — contact for tooling, finishes and colours.</dd></div>
+        </dl>
+
+        <a class="btn btn-primary" href="#enquiry">Request a Quote</a>
+      </div>
+    </div>
+
+    <section id="enquiry" class="enquiry">
+      <h2>Request a Quote</h2>
+      <form id="enquiry-form" method="post" action="/api/enquiry">
+        <label>Name<input name="name" required></label>
+        <label>Company Name<input name="company"></label>
+        <label>Email<input type="email" name="email" required></label>
+        <label>Phone<input name="phone"></label>
+        <label>Product Interested In<input name="product" id="form-product" readonly></label>
+        <label>Required Quantity<input name="quantity" placeholder="e.g. 10,000 units"></label>
+        <label>Message<textarea name="message" rows="4"></textarea></label>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Send Enquiry</button>
+          <a class="btn btn-outline" href="https://wa.me/919138100813" target="_blank" rel="noopener">Contact on WhatsApp</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    // Basic template script to set product info if opened with query param ?p=name
+    (function(){
+      const params = new URLSearchParams(location.search);
+      const p = params.get('p');
+      if(p){
+        document.getElementById('product-name').textContent = p;
+        document.getElementById('form-product').value = p;
+      }
+    })();
+  </script>
+</body>
+</html>
